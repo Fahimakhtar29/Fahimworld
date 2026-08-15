@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Project } from '../types';
 import { PROJECTS } from '../data/projects';
-import { ExternalLink, Sparkles, Filter, CheckCircle2, Eye, ShieldCheck, Tag } from 'lucide-react';
+import { ExternalLink, Sparkles, Filter, CheckCircle2, Eye, ShieldCheck, Tag, Globe } from 'lucide-react';
 import { playSciFiSound } from './AudioAmbiance';
+import { ProjectThumbnail } from './ProjectThumbnail';
 
 interface ProjectsGridProps {
   onSelectProject: (project: Project) => void;
@@ -117,25 +118,24 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) =
                     onSelectProject(project);
                   }}
                 >
-                  <img
+                  <ProjectThumbnail
                     src={project.image}
                     alt={`${project.name} Screenshot`}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      // Fallback gradient if image fails
-                      (e.target as HTMLElement).style.display = 'none';
-                    }}
+                    projectName={project.name}
+                    category={project.category}
+                    url={project.url}
+                    glowColor={project.planetTheme.primaryColor}
+                    className="w-full h-full group-hover/img:scale-105 transition-transform duration-500"
                   />
 
                   {/* Planet Theme Color Accent Line */}
                   <div 
-                    className="absolute top-0 left-0 right-0 h-0.5" 
+                    className="absolute top-0 left-0 right-0 h-0.5 z-20" 
                     style={{ backgroundColor: project.planetTheme.primaryColor }} 
                   />
 
                   {/* Hover Overlay with Inspect / Live link shortcuts */}
-                  <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-xs opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-2 p-4">
+                  <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-xs opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-2 p-4 z-20">
                     <span className="px-3.5 py-1.5 rounded-full bg-cyan-500 text-slate-950 font-tech font-bold text-xs tracking-wider flex items-center gap-1 shadow-[0_0_15px_rgba(6,182,212,0.6)]">
                       <Eye className="w-3.5 h-3.5" />
                       <span>INSPECT WORLD</span>
@@ -233,7 +233,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) =
                   onClick={() => playSciFiSound('click')}
                   className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-tech font-bold text-xs tracking-wider flex items-center gap-1.5 shadow-[0_0_15px_rgba(6,182,212,0.4)] cursor-pointer shrink-0"
                 >
-                  <span>VISIT LIVE</span>
+                  <span>VISIT WEBSITE</span>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-950" />
                 </a>
               ) : (

@@ -3,6 +3,7 @@ import { Project } from '../types';
 import { PROJECTS } from '../data/projects';
 import { Sparkles, Globe, ExternalLink, ArrowRight, ShieldCheck, Check, Layers } from 'lucide-react';
 import { playSciFiSound } from './AudioAmbiance';
+import { ProjectThumbnail } from './ProjectThumbnail';
 
 interface FeaturedWorldSectionProps {
   onSelectProject: (project: Project) => void;
@@ -196,15 +197,18 @@ export const FeaturedWorldSection: React.FC<FeaturedWorldSectionProps> = ({ onSe
 
               {/* Website Screenshot Image */}
               <div className="relative flex-1 overflow-hidden">
-                <img
+                <ProjectThumbnail
                   src={currentProject.image}
                   alt={`${currentProject.name} Screenshot`}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  projectName={currentProject.name}
+                  category={currentProject.category}
+                  url={currentProject.url}
+                  glowColor={currentProject.planetTheme.primaryColor}
+                  className="w-full h-full group-hover:scale-105 transition-transform duration-500"
                 />
 
                 {/* Gradient bottom overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex flex-col justify-end p-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex flex-col justify-end p-4 pointer-events-none z-10">
                   <span className="font-tech text-xs text-cyan-300 font-bold uppercase drop-shadow">
                     FAHIM AKHTAR DIGITAL WORLD // {currentProject.number}
                   </span>

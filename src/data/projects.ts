@@ -10,9 +10,9 @@ export const PROJECTS: Project[] = [
     filterCategory: "BUSINESS",
     description: "A modern responsive educational institution website designed for admissions, academic notifications, curriculum, campus facilities, and parent inquiries.",
     detailedDescription: "Shabnam Children English School is a premier educational portal designed to connect students, parents, and faculty. It features real-time notice boards, fee structure displays, academic calendar scheduling, and interactive inquiry submission with fast mobile-optimized performance.",
-    image: "/projects/uploads/shabnam-school.png",
+    image: "/projects/shabnam-school.png",
     gallery: [
-      "/projects/uploads/shabnam-school.png"
+      "/projects/shabnam-school.png"
     ],
     url: "https://shabnam-bxomxu5ak-fahim-team-20d4ab18.vercel.app/",
     technologies: ["React", "Tailwind CSS", "Vite", "Vercel", "Lucide Icons"],
@@ -44,9 +44,9 @@ export const PROJECTS: Project[] = [
     filterCategory: "FRAGRANCE",
     description: "Luxury oriental fragrance & artisanal attars digital showcase featuring olfactory notes, dark gold aesthetics, and direct WhatsApp order flow.",
     detailedDescription: "Nazakat represents high-end luxury oriental fragrances and pure artisanal attars. The website features dark luxury aesthetics, fragrance scent pyramid breakdowns (Cambodian Oud, Damask Rose, Amber), custom bottle showcases, and seamless direct WhatsApp purchasing.",
-    image: "/projects/uploads/nazakat.png",
+    image: "/projects/nazakat.png",
     gallery: [
-      "/projects/uploads/nazakat.png"
+      "/projects/nazakat.png"
     ],
     url: "https://nazakat-3n9w6ozhy-fahim-team-20d4ab18.vercel.app/",
     technologies: ["React", "Tailwind CSS", "Vite", "Vercel", "Framer Motion"],
@@ -78,9 +78,9 @@ export const PROJECTS: Project[] = [
     filterCategory: "BRANDING",
     description: "Dubai-inspired handcrafted luxury leather accessories brand combining Arabic calligraphy elegance with bespoke craftsmanship.",
     detailedDescription: "Meem Ya Meem is a high-concept luxury leather brand combining Dubai architectural minimalism with handcrafted full-grain leather bags, belts, wallets, and custom monogram hot-stamping with Arabic calligraphy accents.",
-    image: "/projects/uploads/meem-ya-meem.png",
+    image: "/projects/meem-ya-meem.png",
     gallery: [
-      "/projects/uploads/meem-ya-meem.png"
+      "/projects/meem-ya-meem.png"
     ],
     url: "https://salim-black.vercel.app/",
     technologies: ["React", "Tailwind CSS", "Vite", "Vercel", "TypeScript"],
@@ -112,9 +112,9 @@ export const PROJECTS: Project[] = [
     filterCategory: "TRAVEL",
     description: "Travel & taxi booking platform with interactive route distance calculation, transparent per-KM fare estimation, and instant WhatsApp booking dispatch.",
     detailedDescription: "Azamgarh Car is a specialized regional cab and travel service web application. Features interactive distance calculation, fleet vehicle selection (Sedan, SUV, Luxury), outstation packages, and instant WhatsApp booking dispatch.",
-    image: "/projects/uploads/azamgarh-car.png",
+    image: "/projects/azamgarh-car.png",
     gallery: [
-      "/projects/uploads/azamgarh-car.png"
+      "/projects/azamgarh-car.png"
     ],
     url: "https://azamgarh-car.vercel.app/",
     technologies: ["React", "Tailwind CSS", "Vite", "Vercel", "Travel Logic"],
@@ -146,9 +146,9 @@ export const PROJECTS: Project[] = [
     filterCategory: "SERVICES",
     description: "Professional water purifier sales, installation, repair service booking, and genuine spare parts platform.",
     detailedDescription: "Indian RO provides a clean digital portal for home & commercial water purification. Includes water TDS level diagnostic guidance, Annual Maintenance Contract (AMC) subscriptions, and doorstep technician service booking.",
-    image: "/projects/uploads/indian-ro.png",
+    image: "/projects/indian-ro.png",
     gallery: [
-      "/projects/uploads/indian-ro.png"
+      "/projects/indian-ro.png"
     ],
     url: "https://indianro.vercel.app/",
     technologies: ["React", "Tailwind CSS", "Vite", "Vercel", "Lucide Icons"],
@@ -180,9 +180,9 @@ export const PROJECTS: Project[] = [
     filterCategory: "E-COMMERCE",
     description: "Exquisite handcrafted carpets and artisan rugs showcase celebrating world-renowned Bhadohi weaving heritage.",
     detailedDescription: "Bhadohi Golden Rug showcases masterfully hand-knotted luxury wool & silk rugs from Bhadohi, India. Features rich pattern galleries, custom size request workflows, texture detail views, and direct artisan-to-client inquiries.",
-    image: "/projects/uploads/bhadohi-rug.png",
+    image: "/projects/bhadohi-rug.png",
     gallery: [
-      "/projects/uploads/bhadohi-rug.png"
+      "/projects/bhadohi-rug.png"
     ],
     url: "https://goldenrug-9059x9g7z-fahim-team-20d4ab18.vercel.app/",
     technologies: ["React", "Tailwind CSS", "Vite", "Vercel", "Framer Motion"],
@@ -214,9 +214,9 @@ export const PROJECTS: Project[] = [
     filterCategory: "BUSINESS",
     description: "Distinguished academic institution website with comprehensive curriculum overviews, event calendars, and admissions portal.",
     detailedDescription: "St. Mary's School web platform is built to reflect educational rigor and community spirit. It features holistic academic program showcases, campus facilities, notice announcements, student activity galleries, and direct contact avenues for parents.",
-    image: "/projects/uploads/st-marys.png",
+    image: "/projects/st-marys.png",
     gallery: [
-      "/projects/uploads/st-marys.png"
+      "/projects/st-marys.png"
     ],
     url: "https://st-marys-q18ky1a0s-fahim-team-20d4ab18.vercel.app/",
     technologies: ["React", "Tailwind CSS", "Vite", "Vercel", "Lucide Icons"],
@@ -247,7 +247,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     title: "Celestial Fragrance Packaging",
     category: "Attar Bottle Concepts",
     description: "Gold filigree and deep cobalt glass bottle design concepts crafted for oriental attars.",
-    image: "/projects/uploads/nazakat.png",
+    image: "/projects/nazakat.png",
     tags: ["Packaging", "3D Visuals", "Branding"]
   },
   {
@@ -255,7 +255,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     title: "Middle Eastern Luxury Identity",
     category: "Brand Identity",
     description: "Bilingual typography and crest design for Dubai-inspired luxury leather accessories.",
-    image: "/projects/uploads/meem-ya-meem.png",
+    image: "/projects/meem-ya-meem.png",
     tags: ["Logo Design", "Bilingual Typography", "Identity"]
   },
   {
@@ -263,7 +263,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     title: "Bhadohi Weaving Artisan Legacy",
     category: "Handcrafted Textile Heritage",
     description: "Rich visual storytelling celebrating the timeless craftsmanship of Bhadohi carpet looms.",
-    image: "/projects/uploads/bhadohi-rug.png",
+    image: "/projects/bhadohi-rug.png",
     tags: ["Artisan", "Textile Heritage", "Carpet Design"]
   },
   {
@@ -271,7 +271,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     title: "Neomorphic Travel Dashboard",
     category: "Website UI Designs",
     description: "Futuristic dark-mode route navigation and vehicle dispatch interface.",
-    image: "/projects/uploads/azamgarh-car.png",
+    image: "/projects/azamgarh-car.png",
     tags: ["UI/UX", "Dashboard", "Interactive UI"]
   }
 ];
@@ -283,7 +283,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     projectName: "Shabnam School",
     category: "School Website",
     title: "Academic Portal Homepage",
-    image: "/projects/uploads/shabnam-school.png",
+    image: "/projects/shabnam-school.png",
     path: "shabnam-bxomxu5ak-fahim-team-20d4ab18.vercel.app"
   },
   {
@@ -292,7 +292,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     projectName: "Nazakat Attar and Perfumes",
     category: "Attar & Perfume Website",
     title: "Luxury Fragrance Showcase",
-    image: "/projects/uploads/nazakat.png",
+    image: "/projects/nazakat.png",
     path: "nazakat-3n9w6ozhy-fahim-team-20d4ab18.vercel.app"
   },
   {
@@ -301,7 +301,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     projectName: "Meem Ya Meem",
     category: "Luxury Leather Brand Website",
     title: "Dubai Luxury Leather Showcase",
-    image: "/projects/uploads/meem-ya-meem.png",
+    image: "/projects/meem-ya-meem.png",
     path: "salim-black.vercel.app"
   },
   {
@@ -310,7 +310,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     projectName: "Azamgarh Car",
     category: "Car Booking & Travel Website",
     title: "Route & Fare Calculator Interface",
-    image: "/projects/uploads/azamgarh-car.png",
+    image: "/projects/azamgarh-car.png",
     path: "azamgarh-car.vercel.app"
   },
   {
@@ -319,7 +319,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     projectName: "Indian RO",
     category: "RO Water Purifier Business Website",
     title: "RO Service & Parts Portal",
-    image: "/projects/uploads/indian-ro.png",
+    image: "/projects/indian-ro.png",
     path: "indianro.vercel.app"
   },
   {
@@ -328,7 +328,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     projectName: "Bhadohi Golden Rug",
     category: "Luxury Rugs & Handcrafted Carpets",
     title: "Artisan Hand-Knotted Carpet Showcase",
-    image: "/projects/uploads/bhadohi-rug.png",
+    image: "/projects/bhadohi-rug.png",
     path: "goldenrug-9059x9g7z-fahim-team-20d4ab18.vercel.app"
   },
   {
@@ -337,7 +337,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     projectName: "St. Mary's School",
     category: "School Website",
     title: "Academic Excellence & Campus Portal",
-    image: "/projects/uploads/st-marys.png",
+    image: "/projects/st-marys.png",
     path: "st-marys-q18ky1a0s-fahim-team-20d4ab18.vercel.app"
   }
 ];

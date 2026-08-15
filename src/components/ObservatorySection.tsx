@@ -3,6 +3,7 @@ import { GalleryItem } from '../types';
 import { GALLERY_ITEMS } from '../data/projects';
 import { Telescope, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, X, ExternalLink, Image as ImageIcon } from 'lucide-react';
 import { playSciFiSound } from './AudioAmbiance';
+import { ProjectThumbnail } from './ProjectThumbnail';
 
 export const ObservatorySection: React.FC = () => {
   const [selectedGalleryItem, setSelectedGalleryItem] = useState<GalleryItem | null>(null);
@@ -95,21 +96,23 @@ export const ObservatorySection: React.FC = () => {
           >
             {/* Visual Frame / Screenshot Render */}
             <div className="relative aspect-video bg-slate-950 overflow-hidden flex items-center justify-center">
-              <img
+              <ProjectThumbnail
                 src={item.image}
                 alt={item.title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                projectName={item.projectName}
+                category={item.category}
+                url={item.path.startsWith('http') ? item.path : `https://${item.path}`}
+                className="w-full h-full group-hover:scale-105 transition-transform duration-500"
               />
 
               {/* Top path indicator */}
-              <div className="absolute top-2 left-2 right-2 flex items-center justify-between px-2.5 py-1 rounded bg-slate-950/80 backdrop-blur-xs border border-slate-800 text-[10px] font-tech text-cyan-300">
+              <div className="absolute top-2 left-2 right-2 flex items-center justify-between px-2.5 py-1 rounded bg-slate-950/80 backdrop-blur-xs border border-slate-800 text-[10px] font-tech text-cyan-300 z-10">
                 <span className="truncate max-w-[200px]">{item.path}</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               </div>
 
               {/* Hover overlay button */}
-              <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+              <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 z-10">
                 <div className="px-4 py-2 rounded-full bg-cyan-500 text-slate-950 font-tech font-bold text-xs tracking-wider flex items-center gap-1.5 shadow-[0_0_15px_rgba(6,182,212,0.6)]">
                   <ZoomIn className="w-4 h-4" />
                   <span>VIEW FULLSCREEN</span>
@@ -206,14 +209,17 @@ export const ObservatorySection: React.FC = () => {
 
             {/* Screenshot Frame Display */}
             <div
-              className="transition-transform duration-300 max-w-full max-h-full rounded-2xl glass-panel border border-cyan-500/30 overflow-hidden bg-slate-950 shadow-2xl flex flex-col items-center justify-center"
+              className="transition-transform duration-300 w-full max-w-4xl rounded-2xl glass-panel border border-cyan-500/30 overflow-hidden bg-slate-950 shadow-2xl flex flex-col items-center justify-center"
               style={{ transform: `scale(${zoomLevel})` }}
             >
-              <img
+              <ProjectThumbnail
                 src={selectedGalleryItem.image}
                 alt={selectedGalleryItem.title}
-                referrerPolicy="no-referrer"
-                className="max-h-[65vh] w-auto max-w-full object-contain rounded-xl"
+                projectName={selectedGalleryItem.projectName}
+                category={selectedGalleryItem.category}
+                url={selectedGalleryItem.path.startsWith('http') ? selectedGalleryItem.path : `https://${selectedGalleryItem.path}`}
+                aspectRatioClass="aspect-video"
+                className="w-full max-h-[65vh] object-contain rounded-xl"
               />
             </div>
 

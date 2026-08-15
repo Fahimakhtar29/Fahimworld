@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Project } from '../types';
 import { X, ExternalLink, Globe, CheckCircle2, Calculator, Wrench, Droplets, Sparkles, Send, ShieldCheck, ArrowRight, Layers } from 'lucide-react';
 import { playSciFiSound } from './AudioAmbiance';
+import { ProjectThumbnail } from './ProjectThumbnail';
 
 interface InteractiveProjectModalProps {
   project: Project | null;
@@ -99,12 +100,15 @@ export const InteractiveProjectModal: React.FC<InteractiveProjectModalProps> = (
               </a>
             )}
           </div>
-          <div className="relative aspect-video max-h-[320px] w-full bg-slate-950 overflow-hidden">
-            <img
+          <div className="relative aspect-video max-h-[340px] w-full bg-slate-950 overflow-hidden">
+            <ProjectThumbnail
               src={project.image}
               alt={project.name}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-top"
+              projectName={project.name}
+              category={project.category}
+              url={project.url}
+              glowColor={project.planetTheme.primaryColor}
+              className="w-full h-full"
             />
           </div>
         </div>
