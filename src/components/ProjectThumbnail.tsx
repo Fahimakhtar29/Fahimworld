@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Globe, ExternalLink, Monitor, Sparkles } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Globe, ExternalLink, Monitor } from 'lucide-react';
 import { playSciFiSound } from './AudioAmbiance';
 
 interface ProjectThumbnailProps {
@@ -25,15 +25,37 @@ export const ProjectThumbnail: React.FC<ProjectThumbnailProps> = ({
 }) => {
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [currentSrc, setCurrentSrc] = useState(src);
+  const [fallbackAttempted, setFallbackAttempted] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    setCurrentSrc(src);
+    setHasError(false);
+    setFallbackAttempted(false);
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setIsLoaded(true);
+    }
+  }, [src]);
+
+  const handleError = () => {
+    if (!fallbackAttempted && currentSrc.startsWith('/projects/') && !currentSrc.includes('/uploads/')) {
+      const fallbackUrl = currentSrc.replace('/projects/', '/projects/uploads/');
+      setFallbackAttempted(true);
+      setCurrentSrc(fallbackUrl);
+    } else {
+      setHasError(true);
+    }
+  };
 
   return (
     <div className={`relative w-full ${aspectRatioClass} bg-slate-950 overflow-hidden select-none ${className}`}>
       {!hasError ? (
         <>
-          {/* Subtle loading placeholder */}
+          {/* Loading background */}
           {!isLoaded && (
-            <div className="absolute inset-0 bg-slate-900/80 animate-pulse flex items-center justify-center">
-              <div className="flex items-center gap-2 font-tech text-xs text-slate-500">
+            <div className="absolute inset-0 bg-slate-900/90 flex items-center justify-center">
+              <div className="flex items-center gap-2 font-tech text-xs text-slate-400">
                 <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
                 <span>LOADING PREVIEW...</span>
               </div>
@@ -41,16 +63,15 @@ export const ProjectThumbnail: React.FC<ProjectThumbnailProps> = ({
           )}
 
           <img
-            src={src}
+            ref={imgRef}
+            src={currentSrc}
             alt={alt}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
             onLoad={() => setIsLoaded(true)}
-            onError={() => {
-              setHasError(true);
-            }}
-            className={`w-full h-full object-cover object-top transition-all duration-500 ${
+            onError={handleError}
+            className={`w-full h-full object-cover object-top transition-opacity duration-300 ${
               isLoaded ? 'opacity-100' : 'opacity-0'
             }`}
           />
